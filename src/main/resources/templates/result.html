@@ -1,0 +1,502 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="fr" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Résultat - Générateur YAML API </title>-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">-->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>-->
+<!--    <style>-->
+<!--        body {-->
+<!--            background: linear-gradient(135deg, #1e1e2f, #2c2c44);-->
+<!--            min-height: 100vh;-->
+<!--            display: flex;-->
+<!--            justify-content: center;-->
+<!--            align-items: center;-->
+<!--            font-family: 'Roboto', sans-serif;-->
+<!--        }-->
+<!--        .container {-->
+<!--            max-width: 1000px;-->
+<!--            background: rgba(255, 255, 255, 0.1);-->
+<!--            backdrop-filter: blur(12px);-->
+<!--            padding: 2.5rem;-->
+<!--            border-radius: 1rem;-->
+<!--            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);-->
+<!--            border: 1px solid rgba(255, 215, 0, 0.2);-->
+<!--            animation: fadeIn 0.8s ease-out;-->
+<!--        }-->
+<!--        @keyframes fadeIn {-->
+<!--            from { opacity: 0; transform: translateY(30px); }-->
+<!--            to { opacity: 1; transform: translateY(0); }-->
+<!--        }-->
+<!--        h2 {-->
+<!--            color: #ffd700;-->
+<!--            font-weight: 700;-->
+<!--            text-align: center;-->
+<!--            text-transform: uppercase;-->
+<!--            letter-spacing: 2px;-->
+<!--            position: relative;-->
+<!--            margin-bottom: 2rem;-->
+<!--        }-->
+<!--        h2::after {-->
+<!--            content: '';-->
+<!--            width: 80px;-->
+<!--            height: 4px;-->
+<!--            background: linear-gradient(90deg, #ffd700, #ffca28);-->
+<!--            position: absolute;-->
+<!--            bottom: -10px;-->
+<!--            left: 50%;-->
+<!--            transform: translateX(-50%);-->
+<!--        }-->
+<!--        .alert-success {-->
+<!--            background: rgba(46, 204, 113, 0.1);-->
+<!--            color: #2ecc71;-->
+<!--            border-left: 6px solid #27ae60;-->
+<!--            border-radius: 0.75rem;-->
+<!--            padding: 1.5rem;-->
+<!--            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.2);-->
+<!--        }-->
+<!--        .alert-danger {-->
+<!--            background: rgba(231, 76, 60, 0.1);-->
+<!--            color: #e74c3c;-->
+<!--            border-left: 6px solid #c0392b;-->
+<!--            border-radius: 0.75rem;-->
+<!--            padding: 1.5rem;-->
+<!--            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.2);-->
+<!--        }-->
+<!--        .file-list h4 {-->
+<!--            color: #4a90e2;-->
+<!--            font-weight: 600;-->
+<!--            margin-bottom: 1rem;-->
+<!--        }-->
+<!--        .list-group-item {-->
+<!--            background: rgba(255, 255, 255, 0.05);-->
+<!--            border: 1px solid rgba(255, 255, 255, 0.1);-->
+<!--            border-radius: 0.5rem;-->
+<!--            margin-bottom: 0.75rem;-->
+<!--            transition: all 0.3s ease;-->
+<!--        }-->
+<!--        .list-group-item:hover {-->
+<!--            background: rgba(255, 255, 255, 0.1);-->
+<!--            transform: translateX(5px);-->
+<!--        }-->
+<!--        .list-group-item a {-->
+<!--            color: #4a90e2;-->
+<!--            text-decoration: none;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--        }-->
+<!--        .list-group-item a:hover {-->
+<!--            color: #6a0dad;-->
+<!--            text-decoration: underline;-->
+<!--        }-->
+<!--        .btn-primary, .btn-secondary {-->
+<!--            padding: 0.75rem 2rem;-->
+<!--            border-radius: 0.5rem;-->
+<!--            text-transform: uppercase;-->
+<!--            letter-spacing: 1px;-->
+<!--            transition: all 0.3s ease;-->
+<!--        }-->
+<!--        .btn-primary {-->
+<!--            background: linear-gradient(45deg, #4a90e2, #6a0dad);-->
+<!--            border: none;-->
+<!--        }-->
+<!--        .btn-primary:hover {-->
+<!--            transform: translateY(-3px);-->
+<!--            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);-->
+<!--        }-->
+<!--        .btn-secondary {-->
+<!--            background: linear-gradient(45deg, #7f8c8d, #34495e);-->
+<!--            border: none;-->
+<!--        }-->
+<!--        .btn-secondary:hover {-->
+<!--            transform: translateY(-3px);-->
+<!--            box-shadow: 0 8px 20px rgba(127, 140, 141, 0.5);-->
+<!--        }-->
+<!--        .chart-container {-->
+<!--            margin: 2rem 0;-->
+<!--            display: flex;-->
+<!--            justify-content: space-between;-->
+<!--            gap: 1rem;-->
+<!--        }-->
+<!--        canvas {-->
+<!--            max-width: 100%;-->
+<!--            background: rgba(255, 255, 255, 0.05);-->
+<!--            padding: 1rem;-->
+<!--            border-radius: 0.5rem;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--<div class="container">-->
+<!--    <h2><i class="fas fa-check-circle"></i> Résultat - Générateur YAML API PFA</h2>-->
+<!--    <div th:if="${error}" class="alert alert-danger">-->
+<!--        <i class="fas fa-exclamation-triangle"></i> <span th:text="${error}"></span>-->
+<!--    </div>-->
+<!--    <div th:if="${success}" class="alert alert-success">-->
+<!--        <i class="fas fa-check"></i> <p th:text="${success}"></p>-->
+<!--        <div class="chart-container">-->
+<!--            <div style="flex: 1;">-->
+<!--                <canvas id="doughnutChart"></canvas>-->
+<!--            </div>-->
+<!--            <div style="flex: 1;">-->
+<!--                <canvas id="barChart"></canvas>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div th:if="${generatedFiles}" class="file-list">-->
+<!--            <h4><i class="fas fa-file-alt"></i> Fichiers générés :</h4>-->
+<!--            <ul class="list-group">-->
+<!--                <li th:each="file : ${generatedFiles}" class="list-group-item">-->
+<!--                    <a th:href="@{/download/{fileName}(fileName=${file}, outputDir=${outputDir})}"-->
+<!--                       th:text="${file}"><i class="fas fa-download"></i></a>-->
+<!--                </li>-->
+<!--            </ul>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="text-center mt-4">-->
+<!--        <a href="/" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Retour au formulaire</a>-->
+<!--        <a th:if="${generatedFiles}" th:href="@{/download/all(outputDir=${outputDir}, generatedFiles=${#strings.arrayJoin(generatedFiles, ',')})}"-->
+<!--           class="btn btn-secondary"><i class="fas fa-download"></i> Télécharger tous les fichiers</a>-->
+<!--    </div>-->
+<!--&lt;!&ndash;    <div class="text-center mt-4 d-flex flex-column gap-2">&ndash;&gt;-->
+<!--&lt;!&ndash;        <a href="/" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Retour au formulaire</a>&ndash;&gt;-->
+<!--&lt;!&ndash;        <a th:if="${generatedFiles}" th:href="@{/download/all(outputDir=${outputDir}, generatedFiles=${#strings.arrayJoin(generatedFiles, ',')})}"&ndash;&gt;-->
+<!--&lt;!&ndash;           class="btn btn-secondary"><i class="fas fa-download"></i> Télécharger tous les fichiers</a>&ndash;&gt;-->
+<!--&lt;!&ndash;        <a href="@{/parametres.html}" class="btn btn-secondary"><i class="fas fa-cog"></i> Paramètres</a>&ndash;&gt;-->
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+
+<!--</div>-->
+
+<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--<script th:inline="javascript">-->
+<!--    document.addEventListener('DOMContentLoaded', function() {-->
+<!--        const statsText = [[${stats}]];-->
+<!--        if (statsText) {-->
+<!--            // Extraire les données des statistiques-->
+<!--            const lines = statsText.split('\n');-->
+<!--            let versions = [];-->
+<!--            let paths = [];-->
+<!--            let schemasRequest = 0, schemasResponse = 0, schemasReferenced = 0, schemasArray = 0;-->
+
+<!--            lines.forEach(line => {-->
+<!--                if (line.includes('Version ')) {-->
+<!--                    const version = line.match(/Version (\S+):/)[1];-->
+<!--                    versions.push(version);-->
+<!--                }-->
+<!--                if (line.includes('Chemins trouvés')) {-->
+<!--                    const count = parseInt(line.match(/Chemins trouvés: (\d+)/)[1]);-->
+<!--                    paths.push(count);-->
+<!--                }-->
+<!--                if (line.includes('Schémas Request collectés')) {-->
+<!--                    schemasRequest += parseInt(line.match(/Schémas Request collectés: (\d+)/)[1]);-->
+<!--                }-->
+<!--                if (line.includes('Schémas Response collectés')) {-->
+<!--                    schemasResponse += parseInt(line.match(/Schémas Response collectés: (\d+)/)[1]);-->
+<!--                }-->
+<!--                if (line.includes('Toutes références collectées')) {-->
+<!--                    schemasReferenced += parseInt(line.match(/Toutes références collectées: (\d+)/)[1]);-->
+<!--                }-->
+<!--                if (line.includes('Schémas de type array')) {-->
+<!--                    schemasArray += parseInt(line.match(/Schémas de type array: (\d+)/)[1]);-->
+<!--                }-->
+<!--            });-->
+
+<!--            // Diagramme en anneau (Doughnut Chart)-->
+<!--            new Chart(document.getElementById('doughnutChart'), {-->
+<!--                type: 'doughnut',-->
+<!--                data: {-->
+<!--                    labels: ['Schémas Request', 'Schémas Response', 'Schémas Référencés', 'Schémas Array'],-->
+<!--                    datasets: [{-->
+<!--                        data: [schemasRequest, schemasResponse, schemasReferenced, schemasArray],-->
+<!--                        backgroundColor: ['#4a90e2', '#27ae60', '#ffd700', '#e74c3c'],-->
+<!--                        borderColor: '#fff',-->
+<!--                        borderWidth: 1-->
+<!--                    }]-->
+<!--                },-->
+<!--                options: {-->
+<!--                    responsive: true,-->
+<!--                    plugins: {-->
+<!--                        legend: { position: 'top', labels: { color: '#e0e0e0' } },-->
+<!--                        title: { display: true, text: 'Répartition des Schémas', color: '#ffd700' }-->
+<!--                    }-->
+<!--                }-->
+<!--            });-->
+
+<!--            // Diagramme en barres (Bar Chart)-->
+<!--            new Chart(document.getElementById('barChart'), {-->
+<!--                type: 'bar',-->
+<!--                data: {-->
+<!--                    labels: versions,-->
+<!--                    datasets: [{-->
+<!--                        label: 'Chemins Trouvés',-->
+<!--                        data: paths,-->
+<!--                        backgroundColor: '#4a90e2',-->
+<!--                        borderColor: '#fff',-->
+<!--                        borderWidth: 1-->
+<!--                    }]-->
+<!--                },-->
+<!--                options: {-->
+<!--                    responsive: true,-->
+<!--                    plugins: {-->
+<!--                        legend: { labels: { color: '#e0e0e0' } },-->
+<!--                        title: { display: true, text: 'Chemins par Version', color: '#ffd700' }-->
+<!--                    },-->
+<!--                    scales: {-->
+<!--                        y: { beginAtZero: true, ticks: { color: '#e0e0e0' } },-->
+<!--                        x: { ticks: { color: '#e0e0e0' } }-->
+<!--                    }-->
+<!--                }-->
+<!--            });-->
+<!--        }-->
+<!--    });-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Résultat - Générateur YAML API</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #2c2c44);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Roboto', sans-serif;
+        }
+        .container {
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            color: #ffd700;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #ffca28);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .alert-success {
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+            border-left: 6px solid #27ae60;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.2);
+        }
+        .alert-danger {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            border-left: 6px solid #c0392b;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.2);
+        }
+        .file-list h4 {
+            color: #4a90e2;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .list-group-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        .list-group-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        .list-group-item a {
+            color: #4a90e2;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .list-group-item a:hover {
+            color: #6a0dad;
+            text-decoration: underline;
+        }
+        .btn-primary, .btn-secondary {
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #4a90e2, #6a0dad);
+            border: none;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
+        }
+        .btn-secondary {
+            background: linear-gradient(45deg, #7f8c8d, #34495e);
+            border: none;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(127, 140, 141, 0.5);
+        }
+        .chart-container {
+            margin: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        canvas {
+            max-width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+    </style>
+
+</head>
+<body>
+<div class="container">
+    <h2><i class="fas fa-check-circle"></i> Résultat - Générateur YAML API PFA</h2>
+    <div th:if="${error}" class="alert alert-danger">
+        <i class="fas fa-exclamation-triangle"></i> <span th:text="${error}"></span>
+    </div>
+    <div th:if="${success}" class="alert alert-success">
+        <i class="fas fa-check"></i> <p th:text="${success}"></p>
+        <div class="chart-container">
+            <div style="flex: 1;">
+                <canvas id="doughnutChart"></canvas>
+            </div>
+            <div style="flex: 1;">
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+        <div th:if="${generatedFileNames}" class="file-list">
+            <h4><i class="fas fa-file-alt"></i> Fichiers générés :</h4>
+            <ul class="list-group">
+                <li th:each="file : ${generatedFileNames}" class="list-group-item">
+                    <a th:href="@{/download/{fileName}(fileName=${file})}"
+                       th:text="${file}"><i class="fas fa-download"></i></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Retour au formulaire</a>
+        <a th:if="${generatedFileNames}" th:href="@{/download/all}"
+           class="btn btn-secondary"><i class="fas fa-download"></i> Télécharger tous les fichiers</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        const statsText = [[${stats}]];
+        if (statsText) {
+            const lines = statsText.split('\n');
+            let versions = [];
+            let paths = [];
+            let schemasRequest = 0, schemasResponse = 0, schemasReferenced = 0, schemasArray = 0;
+
+            lines.forEach(line => {
+                if (line.includes('Version ')) {
+                    const version = line.match(/Version (\S+):/)[1];
+                    versions.push(version);
+                }
+                if (line.includes('Chemins trouvés')) {
+                    const count = parseInt(line.match(/Chemins trouvés: (\d+)/)[1]);
+                    paths.push(count);
+                }
+                if (line.includes('Schémas Request collectés')) {
+                    schemasRequest += parseInt(line.match(/Schémas Request collectés: (\d+)/)[1]);
+                }
+                if (line.includes('Schémas Response collectés')) {
+                    schemasResponse += parseInt(line.match(/Schémas Response collectés: (\d+)/)[1]);
+                }
+                if (line.includes('Toutes références collectées')) {
+                    schemasReferenced += parseInt(line.match(/Toutes références collectées: (\d+)/)[1]);
+                }
+                if (line.includes('Schémas de type array')) {
+                    schemasArray += parseInt(line.match(/Schémas de type array: (\d+)/)[1]);
+                }
+            });
+
+            new Chart(document.getElementById('doughnutChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Schémas Request', 'Schémas Response', 'Schémas Référencés', 'Schémas Array'],
+                    datasets: [{
+                        data: [schemasRequest, schemasResponse, schemasReferenced, schemasArray],
+                        backgroundColor: ['#4a90e2', '#27ae60', '#ffd700', '#e74c3c'],
+                        borderColor: '#fff',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#e0e0e0' } },
+                        title: { display: true, text: 'Répartition des Schémas', color: '#ffd700' }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('barChart'), {
+                type: 'bar',
+                data: {
+                    labels: versions,
+                    datasets: [{
+                        label: 'Chemins Trouvés',
+                        data: paths,
+                        backgroundColor: '#4a90e2',
+                        borderColor: '#fff',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { labels: { color: '#e0e0e0' } },
+                        title: { display: true, text: 'Chemins par Version', color: '#ffd700' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { color: '#e0e0e0' } },
+                        x: { ticks: { color: '#e0e0e0' } }
+                    }
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

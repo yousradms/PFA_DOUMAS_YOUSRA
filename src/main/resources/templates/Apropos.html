@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>À propos - Générateur YAML API</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #2c2c44);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Roboto', sans-serif;
+        }
+        .container {
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        h2 {
+            color: #ffd700;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        p, li {
+            color: #e0e0e0;
+        }
+        .btn-home {
+            background: linear-gradient(45deg, #4a90e2, #6a0dad);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            color: white;
+            text-transform: uppercase;
+            margin-top: 2rem;
+        }
+        .btn-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2><i class="fas fa-info-circle"></i> À propos du Générateur YAML API</h2>
+    <p>
+        Ce projet <b>PFA</b> a pour objectif de simplifier la génération de fichiers
+        <b>YAML OpenAPI</b> à partir d’un fichier maître (JSON ou YAML).
+        Il permet de filtrer par <b>tag</b> et <b>version</b>, puis de générer
+        un ou plusieurs fichiers en sortie.
+    </p>
+
+    <h4 class="text-warning mt-4"><i class="fas fa-book"></i> Étapes d’utilisation :</h4>
+    <ul>
+        <li>Téléverser un fichier OpenAPI (JSON ou YAML).</li>
+        <li>Saisir le <b>tag</b> de l’API et, optionnellement, une version.</li>
+        <li>Choisir le mode de génération (fichier unique ou fichiers séparés).</li>
+        <li>Lancer le processus et télécharger les fichiers générés.</li>
+    </ul>
+
+    <h4 class="text-warning mt-4"><i class="fas fa-users"></i> Équipe / Réalisation :</h4>
+    <p>
+        Projet réalisé dans le cadre du <b>PFA</b> par <b>[Ton Nom]</b>,
+        avec pour encadrement <b>[Nom Encadrant]</b>.
+    </p>
+
+    <div class="text-center">
+        <a href="/" class="btn-home"><i class="fas fa-arrow-left"></i> Retour</a>
+    </div>
+</div>
+</body>
+</html>

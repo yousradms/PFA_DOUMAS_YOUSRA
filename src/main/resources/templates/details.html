@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails SP5</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #2c2c44);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Roboto', 'Arial', sans-serif;
+        }
+        .container {
+            max-width: 950px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            color: #ffd700;
+            font-weight: 700;
+            margin-bottom: 35px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #ffca28);
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .alert-danger {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            border-left: 6px solid #c0392b;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.2);
+        }
+        .chart-container {
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .list-group {
+            margin-top: 25px;
+        }
+        .list-group-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+        .btn-primary {
+            padding: 14px 35px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #4a90e2, #6a0dad);
+            border: none;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
+        }
+        .text-center {
+            margin-top: 35px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2><i class="fas fa-chart-bar"></i> Détails SP5</h2>
+    <div th:if="${error}" class="alert alert-danger">
+        <i class="fas fa-exclamation-triangle"></i> <span th:text="${error}"></span>
+    </div>
+    <div th:unless="${error}">
+        <div class="chart-container">
+            <canvas id="myChart"></canvas>
+        </div>
+        <h4><i class="fas fa-tags"></i> Tags disponibles :</h4>
+        <ul class="list-group">
+            <li th:each="tag : ${availableTags}" class="list-group-item" th:text="${tag}"></li>
+        </ul>
+        <h4><i class="fas fa-code-branch"></i> Versions disponibles :</h4>
+        <ul class="list-group">
+            <li th:each="version : ${availableVersions}" class="list-group-item" th:text="${version}"></li>
+        </ul>
+    </div>
+    <div class="text-center">
+        <a href="/" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Retour au formulaire</a>
+    </div>
+</div>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    var tagVersionCounts = /*[[${tagVersionCounts}]]*/ {};
+    var labels = Object.keys(tagVersionCounts).sort();
+    var versions = new Set();
+    labels.forEach(tag => {
+        Object.keys(tagVersionCounts[tag]).forEach(v => versions.add(v));
+    });
+    versions = Array.from(versions).sort();
+    var colors = ['rgba(74, 144, 226, 0.6)', 'rgba(106, 13, 173, 0.6)', 'rgba(39, 174, 96, 0.6)', 'rgba(241, 196, 15, 0.6)', 'rgba(231, 76, 60, 0.6)'];
+    var datasets = versions.map((v, index) => ({
+        label: v,
+        data: labels.map(tag => tagVersionCounts[tag][v] || 0),
+        backgroundColor: colors[index % colors.length],
+        borderColor: colors[index % colors.length].replace('0.6', '1'),
+        borderWidth: 1
+    }));
+    var ctx = document.getElementById('myChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: datasets
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    stacked: true,
+                    title: { display: true, text: 'Tags API', color: '#e0e0e0' },
+                    ticks: { color: '#e0e0e0' }
+                },
+                y: {
+                    stacked: true,
+                    title: { display: true, text: 'Nombre d\'endpoints', color: '#e0e0e0' },
+                    ticks: { color: '#e0e0e0' }
+                }
+            },
+            plugins: {
+                legend: { labels: { color: '#e0e0e0' } }
+            }
+        }
+    });
+    /*]]>*/
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
